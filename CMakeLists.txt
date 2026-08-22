@@ -38,5 +38,9 @@ foreach(target
   restrict_cpp_extension
   flexible_array_member_c
   flexible_array_member_cpp_alternative)
-  target_compile_options(${target} PRIVATE -Wall -Wextra -pedantic)
+  if(MSVC)
+    target_compile_options(${target} PRIVATE /W4 /permissive-)
+  else()
+    target_compile_options(${target} PRIVATE -Wall -Wextra -pedantic)
+  endif()
 endforeach()

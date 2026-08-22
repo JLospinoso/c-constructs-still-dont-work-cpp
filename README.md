@@ -64,7 +64,9 @@ CI runs the same checks with GCC and Clang on Ubuntu.
 
 ## Toolchain assumptions
 
-- GCC and Clang are tested.
+- GCC, Clang, and MSVC are tested. The MSVC lane builds the portable C17 and
+  C++20 CMake targets; the compiler-diagnostic contract remains in the
+  GCC/Clang `make check` lanes.
 - C23 support is still uneven; the script uses `-std=c2x` where C23 behavior is
   needed.
 - The C23 fixed-underlying-enum example is optional in the script. It runs when
@@ -78,7 +80,7 @@ CI runs the same checks with GCC and Clang on Ubuntu.
 |---|---|
 | `make check` | Builds valid examples, verifies expected-invalid examples fail, and runs selected binaries. |
 | `cmake --build` | Builds valid C17 and C++20 examples only. It does not test expected-failure cases. |
-| GitHub Actions | Runs `make check` under GCC and Clang. |
+| GitHub Actions | Runs `make check` under GCC and Clang, plus a native MSVC CMake build on Windows. |
 
 ## Repository layout
 
