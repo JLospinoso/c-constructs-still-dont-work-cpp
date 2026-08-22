@@ -27,3 +27,15 @@ jobs:
 
       - name: Check examples
         run: CC=${{ matrix.toolchain.cc }} CXX=${{ matrix.toolchain.cxx }} ./scripts/check.sh
+
+  windows-msvc:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Configure with MSVC
+        run: cmake -S . -B build -A x64
+
+      - name: Build valid examples
+        run: cmake --build build --config Release --parallel
